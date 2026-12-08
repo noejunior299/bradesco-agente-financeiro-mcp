@@ -1,0 +1,40 @@
+== list_accounts ==
+Plaid Checking               Conta corrente         atual US$ 110.0  disponivel US$ 100.0  (dinheiro disponivel)
+Plaid Saving                 Poupanca               atual US$ 210.0  disponivel US$ 200.0  (dinheiro disponivel)
+Plaid Credit Card            Cartao de credito      atual US$ 410.0  disponivel US$ None  (divida (saldo devedor nao e dinheiro disponivel))
+Plaid Business Credit Card   Cartao empresarial     atual US$ 5020.0  disponivel US$ 4980.0  (divida (saldo devedor nao e dinheiro disponivel))
+Totais: {'available_money_of_money_accounts': 300.0, 'total_debt_of_credit_accounts': 5430.0}
+
+== get_recent_transactions (limit=5) ==
+2026-09-24  Uber trip                              Plaid Checking               US$ 6.33 (saida)
+2026-09-21  Tectra Inc                             Plaid Credit Card            US$ 500.0 (saida)
+2026-09-20  KFC                                    Plaid Credit Card            US$ 500.0 (saida)
+2026-09-20  AUTOMATIC PAYMENT - THANK YOU          Plaid Credit Card            US$ 2078.5 (saida)
+2026-09-18  Madison Bicycle Shop                   Plaid Credit Card            US$ 500.0 (saida)
+
+== spending_by_category ==
+ENTERTAINMENT          n=1  saidas US$ 15.99  entradas US$ 0.0
+FOOD_AND_DRINK         n=3  saidas US$ 739.65  entradas US$ 0.0
+GENERAL_MERCHANDISE    n=2  saidas US$ 768.2  entradas US$ 0.0
+GENERAL_SERVICES       n=1  saidas US$ 500.0  entradas US$ 0.0
+INCOME                 n=2  saidas US$ 0.0  entradas US$ 1524.66
+LOAN_PAYMENTS          n=1  saidas US$ 2078.5  entradas US$ 0.0
+MEDICAL                n=1  saidas US$ 89.9  entradas US$ 0.0
+RENT_AND_UTILITIES     n=1  saidas US$ 132.45  entradas US$ 0.0
+TRANSFER_OUT           n=1  saidas US$ 150.0  entradas US$ 0.0
+TRANSPORTATION         n=1  saidas US$ 6.33  entradas US$ 0.0
+Pendentes separadas: {'pending_count': 1, 'pending_total_abs_usd': 11.2}
+
+== summarize_movements ==
+{
+  "period_from": "2026-08-15",
+  "period_to": "2026-09-24",
+  "transactions_total": 15,
+  "confirmed_count": 14,
+  "pending_count": 1,
+  "confirmed_in_usd": 1524.66,
+  "confirmed_out_usd": 4481.02,
+  "pending_total_abs_usd": 11.2,
+  "sign_convention": "valor positivo = saida (debito); valor negativo = entrada (credito)",
+  "warning": "Demonstracao · Dados ficticios. Amostra local da Etapa 1 do guia do projeto do bootcamp Bradesco (DIO): 4 contas de exemplo nos valores do guia (p. 26) e transacoes ficticias coerentes com essas contas. Nao sao dados reais nem uma consulta a Plaid."
+}

@@ -1,0 +1,32 @@
+EVIDENCIA — MCP real da Pluggy (sem chave), conforme passos 1-2 do guia do projeto
+Data (UTC): 2026-12-08 23:51 (execucao local, curl)
+Endpoint: https://mcp.pluggy.ai/mcp (Streamable HTTP)
+
+1) initialize (protocolVersion 2025-03-26)
+   HTTP 200, content-type: text/event-stream
+   result.serverInfo: {"name": "mcp-typescript server on vercel", "version": "0.1.0"}
+   result.capabilities.tools.listChanged: true
+
+2) tools/list
+   37 ferramentas retornadas. Destaques (documentacao, sem autenticacao):
+   query, search_docs, search_changelog, search_recipes, search_qa,
+   get_guide, list_guides, get_api_endpoint, list_endpoints, list_specs,
+   search_endpoints, execute_request, check_incidents...
+   (As ferramentas de dados/assinatura — list_teams, get_item, list_webhooks
+   etc. — exigem conta Pluggy do usuario; nao foram usadas.)
+
+3) tools/call query: "O que e um Item na Pluggy? Explique o conceito, como ele
+   se relaciona com contas e transacoes, em portugues."
+   Resposta do MCP (trecho):
+   "Um Item na Pluggy e a representacao de uma conexao de um usuario atraves
+   de um conector especifico de uma instituicao financeira. Ele e criado apos
+   o consentimento do usuario e serve como o ponto de entrada para acessar os
+   dados normalizados que a API fornece, como contas, transacoes,
+   investimentos, identidade e emprestimos. [...] as contas e transacoes sao
+   exemplos de produtos que podem ser acessados atraves de um Item [1][2][5]."
+   Fontes citadas pela ferramenta: /pt/docs/overview, /pt/docs/get-started/glossary,
+   /pt/docs/connections/item.
+
+Conclusao da etapa: conceito de Item > contas > transacoes confirmado na fonte
+oficial via MCP, em pt-BR e com citacoes (mesmo caminho das Aulas 2-4 do projeto).
+Nenhuma credencial envolvida; nenhum dado bancario real acessado.

@@ -1,0 +1,69 @@
+{
+  "dataset": "local-fictitious-etapa1",
+  "warning": "Demonstracao · Dados ficticios. Amostra local da Etapa 1 do guia do projeto do bootcamp Bradesco (DIO): 4 contas de exemplo nos valores do guia (p. 26) e transacoes ficticias coerentes com essas contas. Nao sao dados reais nem uma consulta a Plaid.",
+  "reference_date": "2026-09-25",
+  "sign_convention_plaid": "valor positivo = saida (debito); valor negativo = entrada (credito)",
+  "accounts": [
+    {
+      "account_id": "acc-checking",
+      "name": "Plaid Checking",
+      "type": "depository",
+      "subtype": "checking",
+      "type_label_pt": "Conta corrente",
+      "balance_current_usd": 110.00,
+      "balance_available_usd": 100.00,
+      "currency": "USD",
+      "kind": "money"
+    },
+    {
+      "account_id": "acc-saving",
+      "name": "Plaid Saving",
+      "type": "depository",
+      "subtype": "savings",
+      "type_label_pt": "Poupanca",
+      "balance_current_usd": 210.00,
+      "balance_available_usd": 200.00,
+      "currency": "USD",
+      "kind": "money"
+    },
+    {
+      "account_id": "acc-credit-card",
+      "name": "Plaid Credit Card",
+      "type": "credit",
+      "subtype": "credit card",
+      "type_label_pt": "Cartao de credito",
+      "balance_current_usd": 410.00,
+      "balance_available_usd": null,
+      "currency": "USD",
+      "kind": "debt"
+    },
+    {
+      "account_id": "acc-business-credit-card",
+      "name": "Plaid Business Credit Card",
+      "type": "credit",
+      "subtype": "credit card",
+      "type_label_pt": "Cartao empresarial",
+      "balance_current_usd": 5020.00,
+      "balance_available_usd": 4980.00,
+      "currency": "USD",
+      "kind": "debt"
+    }
+  ],
+  "transactions": [
+    {"transaction_id": "tx-01", "account_id": "acc-checking", "date": "2026-09-24", "name": "Uber trip", "merchant": "Uber", "category": "TRANSPORTATION", "category_label_pt": "Transporte", "amount_usd": 6.33, "pending": false},
+    {"transaction_id": "tx-02", "account_id": "acc-credit-card", "date": "2026-09-21", "name": "Tectra Inc", "merchant": "Tectra Inc", "category": "GENERAL_SERVICES", "category_label_pt": "Servicos gerais", "amount_usd": 500.00, "pending": false},
+    {"transaction_id": "tx-03", "account_id": "acc-credit-card", "date": "2026-09-20", "name": "AUTOMATIC PAYMENT - THANK YOU", "merchant": "Emissor do cartao", "category": "LOAN_PAYMENTS", "category_label_pt": "Pagamentos de dividas", "amount_usd": 2078.50, "pending": false},
+    {"transaction_id": "tx-04", "account_id": "acc-credit-card", "date": "2026-09-20", "name": "KFC", "merchant": "KFC", "category": "FOOD_AND_DRINK", "category_label_pt": "Alimentacao e bebidas", "amount_usd": 500.00, "pending": false},
+    {"transaction_id": "tx-05", "account_id": "acc-credit-card", "date": "2026-09-18", "name": "Madison Bicycle Shop", "merchant": "Madison Bicycle Shop", "category": "GENERAL_MERCHANDISE", "category_label_pt": "Mercadorias em geral", "amount_usd": 500.00, "pending": false},
+    {"transaction_id": "tx-06", "account_id": "acc-checking", "date": "2026-09-15", "name": "Padaria Central", "merchant": "Padaria Central", "category": "FOOD_AND_DRINK", "category_label_pt": "Alimentacao e bebidas", "amount_usd": 24.90, "pending": false},
+    {"transaction_id": "tx-07", "account_id": "acc-checking", "date": "2026-09-12", "name": "Transferencia para poupanca", "merchant": "Transferencia interna", "category": "TRANSFER_OUT", "category_label_pt": "Transferencias de saida", "amount_usd": 150.00, "pending": false},
+    {"transaction_id": "tx-08", "account_id": "acc-checking", "date": "2026-09-10", "name": "Salario", "merchant": "Empregador (ficticio)", "category": "INCOME", "category_label_pt": "Renda", "amount_usd": -1512.66, "pending": false},
+    {"transaction_id": "tx-09", "account_id": "acc-business-credit-card", "date": "2026-09-08", "name": "Material de escritorio", "merchant": "Office Supply Co", "category": "GENERAL_MERCHANDISE", "category_label_pt": "Mercadorias em geral", "amount_usd": 268.20, "pending": false},
+    {"transaction_id": "tx-10", "account_id": "acc-checking", "date": "2026-09-05", "name": "Conta de luz", "merchant": "Concessionaria (ficticia)", "category": "RENT_AND_UTILITIES", "category_label_pt": "Aluguel e contas", "amount_usd": 132.45, "pending": false},
+    {"transaction_id": "tx-11", "account_id": "acc-checking", "date": "2026-09-03", "name": "Mercado Bom Preco", "merchant": "Mercado Bom Preco", "category": "FOOD_AND_DRINK", "category_label_pt": "Alimentacao e bebidas", "amount_usd": 214.75, "pending": false},
+    {"transaction_id": "tx-12", "account_id": "acc-credit-card", "date": "2026-08-28", "name": "Uber trip", "merchant": "Uber", "category": "TRANSPORTATION", "category_label_pt": "Transporte", "amount_usd": 11.20, "pending": true},
+    {"transaction_id": "tx-13", "account_id": "acc-saving", "date": "2026-08-25", "name": "Rendimento poupanca", "merchant": "Instituicao (ficticia)", "category": "INCOME", "category_label_pt": "Renda", "amount_usd": -12.00, "pending": false},
+    {"transaction_id": "tx-14", "account_id": "acc-checking", "date": "2026-08-20", "name": "Streaming de video", "merchant": "StreamCo", "category": "ENTERTAINMENT", "category_label_pt": "Entretenimento", "amount_usd": 15.99, "pending": false},
+    {"transaction_id": "tx-15", "account_id": "acc-credit-card", "date": "2026-08-15", "name": "Farmacia Bem Estar", "merchant": "Farmacia Bem Estar", "category": "MEDICAL", "category_label_pt": "Cuidados pessoais e saude", "amount_usd": 89.90, "pending": false}
+  ]
+}

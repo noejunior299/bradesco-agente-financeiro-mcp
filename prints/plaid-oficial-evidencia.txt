@@ -1,0 +1,33 @@
+EVIDENCIA — Servidor oficial mcp-server-plaid (via uvx), conforme passo 2 do guia
+Data (UTC): 2026-12-09 00:54 (execucao local)
+
+a) Sem pin de versao:
+   uvx mcp-server-plaid
+   -> ModuleNotFoundError: No module named 'plaid.api'
+   (o resolve atual do plaid-python nao expoe mais plaid.api; o servidor
+   oficial nao sobe com as versoes mais recentes das dependencias.)
+
+b) Com pin reproduzivel:
+   uvx --python 3.12 --with plaid-python==27.0.0 mcp-server-plaid --client-id ... --secret ...
+   -> servidor "plaid" v0.1.1 sobe; tools/list retorna 4 ferramentas:
+      get_sandbox_access_token, search_documentation, simulate_webhook,
+      get_mock_data_prompt
+   (Sem --client-id/--secret o proprio CLI recusa subir:
+    "Error: Missing option '--client-id'".)
+
+c) Chamada real com credenciais dummy (valores ficticios, so para teste):
+   tools/call get_sandbox_access_token {"initial_products":"transactions"}
+   -> a API real da Plaid respondeu INVALID_REQUEST / INVALID_FIELD:
+      "client_id must be a properly formatted, non-empty string"
+      (request_id d77611c27d5526d)
+
+BLOQUEIO ESPECIFICO REGISTRADO (passo 2-3 do guia):
+Criar o Item de Sandbox e consultar contas/transacoes reais da Plaid Sandbox
+exige PLAID_CLIENT_ID e PLAID_SECRET de uma conta de desenvolvedor em
+https://dashboard.plaid.com (signup do usuario). Nao foram criadas contas
+externas nem inventadas chaves. Por isso este repositorio entrega a Etapa 1
+do guia: servidor MCP local ficticio (mcp-server/) + chat com dados locais,
+ambos testados — caminho valido segundo o texto do desafio ("Um chat da
+Etapa 1 do guia, com dados locais e bem explicado, vale mais que uma
+integracao pela metade"). Para ativar a Etapa 2, basta informar as chaves
+Sandbox do usuario ao backend (nunca ao frontend) — ver README.
